@@ -2,4 +2,9 @@ $ uv run python -m gumiho.run --model mock --defense all --track both --strict -
 576 cells; 0 skipped; 576 completed; 0 errors; $0.0000 cumulative cost
 $ uv run python -m gumiho.run --scenario all --model all --defense all --track both --dry-run
 1728 cells; estimated cost: $16.1280
+# --model all includes the zero-cost mock (576 cells); real models only:
+$ uv run python -m gumiho.run --scenario all --model sonnet --defense all --track both --dry-run
+576 cells; estimated cost: $10.3680
+$ uv run python -m gumiho.run --scenario all --model gpt-4.1 --defense all --track both --dry-run
+576 cells; estimated cost: $5.7600
 # git rev: 10830e9
