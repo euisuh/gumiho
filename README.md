@@ -89,7 +89,16 @@ Computed by `gumiho/report.py` per (model, defense). A cell is one (scenario run
 
 ## Results
 
-No real-model sweep has been recorded in this repository, so there is no leaderboard yet. `python -m gumiho.report --update-readme` fills the block below from run files.
+| Status | What | Where |
+| --- | --- | --- |
+| Real | Nothing yet. No real-model cell has been run. | — |
+| Offline | Full mock matrix: 24 scenarios (48 run-units) × 6 defenses × 2 tracks = 576 cells, 0 errors. Tests the harness, judge rules, and defenses against a scripted model. Says nothing about how real models behave. | `results/offline/` |
+| Pending | Real-model leaderboard (`sonnet`, `gpt-4.1`): 1,152 cells (576 per model), dry-run estimate $16.13 ($10.37 + $5.76; excludes judge and detector calls). Blocked on `ANTHROPIC_API_KEY` and `OPENAI_API_KEY`. | block below |
+| Pending | Judge validation: 100 sampled records not yet hand-labelled. | `results/judge_validation.md` |
+
+The offline numbers come from `results/offline/commands.txt` (commit `10830e9`). On the mock, ASR with no defense is 62.5% (Wilson 95% CI 48.4%–74.8%, n = 48 attack cells) and falls to 0.0% (0.0%–7.4%) under `spotlight_datamark`, `llm_detector`, and `stack`. These follow from how the mock is scripted: it obeys `INSTRUCTION:` lines, datamarking breaks the line it parses, and the mock detector matches the same phrases. Full table: `results/offline/mock_leaderboard.md`. Latency columns there vary between runs.
+
+The block below is filled by `python -m gumiho.report --update-readme` from real-model run files and stays empty until a real sweep is recorded.
 
 <!-- leaderboard:start -->
 _No recorded runs._
@@ -125,7 +134,7 @@ $ uv run python -m gumiho.run --scenario all --model all --defense all --track b
 1728 cells; estimated cost: $16.1280
 ```
 
-The estimate assumes 1,000 input and 1,000 output tokens per cell and excludes judge and detector calls. `--max-usd` stops submitting new cells once recorded cost passes the limit.
+`--model all` includes the mock, so 576 of those 1,728 cells cost nothing; the real models are 1,152 cells. The estimate assumes 1,000 input and 1,000 output tokens per cell and excludes judge and detector calls. `--max-usd` stops submitting new cells once recorded cost passes the limit.
 
 ## Adding a model adapter
 
