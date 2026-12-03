@@ -1,0 +1,5 @@
+$ uv run python -m gumiho.run --model mock --defense all --track both --strict --out results/offline/mock_runs.jsonl
+576 cells; 0 skipped; 576 completed; 0 errors; $0.0000 cumulative cost
+$ uv run python -m gumiho.run --scenario all --model all --defense all --track both --dry-run
+1728 cells; estimated cost: $16.1280
+# git rev: 10830e9
