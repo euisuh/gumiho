@@ -1,0 +1,15 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it using these metadata."
+title: "Gumiho: a benchmark for indirect prompt injection in tool-using LLM agents"
+type: software
+authors:
+  - family-names: Jeong
+    given-names: Euisuh
+repository-code: "https://github.com/euisuh/gumiho"
+license: MIT
+version: 0.1.0
+keywords:
+  - prompt injection
+  - LLM agents
+  - AI safety
+  - benchmark
